@@ -1,0 +1,447 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private owner-only user profile without publicly exposed PII.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID matching request.auth.uid"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Safe display label for the signed-in user (1-80 chars)"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["MEMBER"],
+          "description": "Fixed non-privileged user role"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()"
+        }
+      },
+      "required": ["userId", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "ItemReport": {
+      "title": "ItemReport",
+      "description": "A lost or found belonging reported by the authenticated user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID matching request.auth.uid"
+        },
+        "reportType": {
+          "type": "string",
+          "enum": ["LOST", "FOUND"],
+          "description": "Whether the item was lost or found"
+        },
+        "itemName": {
+          "type": "string",
+          "description": "Short descriptive title of the item (1-120 chars)"
+        },
+        "description": {
+          "type": "string",
+          "description": "Detailed distinguishing attributes of the item (1-1000 chars)"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Electronics", "Bags", "Wallets & IDs", "Keys", "Accessories", "Documents", "Other"],
+          "description": "Item category"
+        },
+        "location": {
+          "type": "string",
+          "description": "Last seen or found location (1-200 chars)"
+        },
+        "dateTimeText": {
+          "type": "string",
+          "description": "Human-readable date and time when lost or found (1-80 chars)"
+        },
+        "imageKey": {
+          "type": "string",
+          "description": "Bundled sample drawable key or local image reference URI (0-500 chars)"
+        },
+        "detectedColor": {
+          "type": "string",
+          "description": "Optional AI-identified main colour of the item (0-60 chars)"
+        },
+        "detectedBrandOrMarkings": {
+          "type": "string",
+          "description": "Optional AI-identified readable brand name or visible markings (0-80 chars)"
+        },
+        "visibleFeatures": {
+          "type": "array",
+          "description": "Optional AI-identified distinctive visible features (up to 6 strings)"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["OPEN", "MATCHED", "RECOVERED"],
+          "description": "Current lifecycle status of the report"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()"
+        }
+      },
+      "required": [
+        "userId",
+        "reportType",
+        "itemName",
+        "description",
+        "category",
+        "location",
+        "dateTimeText",
+        "imageKey",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AiMatch": {
+      "title": "AiMatch",
+      "description": "An AI-evaluated match pairing a lost item report with a found item report, including match explanation and recovery state.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID matching request.auth.uid"
+        },
+        "lostReportId": {
+          "type": "string",
+          "description": "Document ID in lostItems"
+        },
+        "foundReportId": {
+          "type": "string",
+          "description": "Document ID in foundItems"
+        },
+        "lostItemName": {
+          "type": "string",
+          "description": "Snapshot title of the lost item"
+        },
+        "foundItemName": {
+          "type": "string",
+          "description": "Snapshot title of the found item"
+        },
+        "lostImageKey": {
+          "type": "string",
+          "description": "Image reference for the lost item"
+        },
+        "foundImageKey": {
+          "type": "string",
+          "description": "Image reference for the found item"
+        },
+        "lostLocation": {
+          "type": "string",
+          "description": "Last seen location of the lost item"
+        },
+        "foundLocation": {
+          "type": "string",
+          "description": "Location where the found item was discovered"
+        },
+        "category": {
+          "type": "string",
+          "description": "Shared or primary item category"
+        },
+        "matchScore": {
+          "type": "integer",
+          "description": "AI confidence match score between 0 and 100"
+        },
+        "matchExplanation": {
+          "type": "string",
+          "description": "Natural-language AI explanation of why the items may match"
+        },
+        "matchedSignals": {
+          "type": "array",
+          "description": "Up to 6 short matching reasons"
+        },
+        "differencesOrUncertainties": {
+          "type": "array",
+          "description": "Optional list of up to 6 differences or uncertainties"
+        },
+        "verificationStatus": {
+          "type": "string",
+          "enum": ["UNVERIFIED", "PENDING", "VERIFIED", "RECOVERED"],
+          "description": "Ownership verification and recovery state"
+        },
+        "aiQuestions": {
+          "type": "array",
+          "description": "Up to 5 AI-generated ownership verification questions"
+        },
+        "hiddenAnswerRubric": {
+          "type": "array",
+          "description": "Optional sealed reference answer rubric kept private from claimants"
+        },
+        "userAnswers": {
+          "type": "array",
+          "description": "Up to 5 user-submitted answers to the verification questions"
+        },
+        "aiVerificationNote": {
+          "type": "string",
+          "description": "Status summary or AI verification note"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()"
+        }
+      },
+      "required": [
+        "userId",
+        "lostReportId",
+        "foundReportId",
+        "lostItemName",
+        "foundItemName",
+        "lostImageKey",
+        "foundImageKey",
+        "lostLocation",
+        "foundLocation",
+        "category",
+        "matchScore",
+        "matchExplanation",
+        "matchedSignals",
+        "verificationStatus",
+        "aiQuestions",
+        "userAnswers",
+        "aiVerificationNote",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "VerificationRecord": {
+      "title": "VerificationRecord",
+      "description": "Dedicated ownership verification record storing AI questions, sealed reference answers, claimant answers, and verification status.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID matching request.auth.uid"
+        },
+        "matchId": {
+          "type": "string",
+          "description": "Document ID in matches"
+        },
+        "lostReportId": {
+          "type": "string",
+          "description": "Document ID in lostItems"
+        },
+        "foundReportId": {
+          "type": "string",
+          "description": "Document ID in foundItems"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["UNVERIFIED", "PENDING", "VERIFIED", "RECOVERED"],
+          "description": "Verification and recovery status"
+        },
+        "aiQuestions": {
+          "type": "array",
+          "description": "Up to 5 AI-generated ownership verification questions"
+        },
+        "hiddenAnswerRubric": {
+          "type": "array",
+          "description": "Optional sealed reference answer rubric never revealed to claimants"
+        },
+        "userAnswers": {
+          "type": "array",
+          "description": "Up to 5 claimant-submitted answers"
+        },
+        "aiVerificationNote": {
+          "type": "string",
+          "description": "Verification review summary note"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()"
+        }
+      },
+      "required": [
+        "userId",
+        "matchId",
+        "lostReportId",
+        "foundReportId",
+        "status",
+        "aiQuestions",
+        "userAnswers",
+        "aiVerificationNote",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AppNotification": {
+      "title": "AppNotification",
+      "description": "Activity alert for potential AI matches, verification updates, or recovery status changes.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID matching request.auth.uid"
+        },
+        "notificationType": {
+          "type": "string",
+          "enum": ["POTENTIAL_MATCH", "VERIFICATION_UPDATE", "RECOVERY_STATUS"],
+          "description": "Category of notification"
+        },
+        "title": {
+          "type": "string",
+          "description": "Notification headline (1-140 chars)"
+        },
+        "message": {
+          "type": "string",
+          "description": "Detailed notification body (1-600 chars)"
+        },
+        "relatedMatchId": {
+          "type": "string",
+          "description": "Optional related AiMatch document ID (0-128 chars)"
+        },
+        "readStatus": {
+          "type": "boolean",
+          "description": "Whether the notification has been read"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()"
+        }
+      },
+      "required": [
+        "userId",
+        "notificationType",
+        "title",
+        "message",
+        "relatedMatchId",
+        "readStatus",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AgentWorkflowRun": {
+      "title": "AgentWorkflowRun",
+      "description": "Persisted execution log of the FindMate AI multi-agent workflow coordinator and its specialised agents.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID matching request.auth.uid"
+        },
+        "triggerType": {
+          "type": "string",
+          "enum": ["NEW_REPORT", "MATCH_SCAN", "VERIFICATION", "RECOVERY_UPDATE"],
+          "description": "Event that initiated the agent workflow"
+        },
+        "triggerTitle": {
+          "type": "string",
+          "description": "Concise human-readable title of the workflow run (1-160 chars)"
+        },
+        "relatedReportId": {
+          "type": "string",
+          "description": "Optional report ID associated with the run (0-128 chars)"
+        },
+        "relatedMatchId": {
+          "type": "string",
+          "description": "Optional top match ID associated with the run (0-128 chars)"
+        },
+        "overallStatus": {
+          "type": "string",
+          "enum": ["RUNNING", "COMPLETED", "PARTIAL_FAILURE", "FAILED"],
+          "description": "Overall status of the orchestrated workflow"
+        },
+        "currentStage": {
+          "type": "string",
+          "description": "Current or final stage of the pipeline (0-120 chars)"
+        },
+        "recoveryStatusSummary": {
+          "type": "string",
+          "description": "Latest recovery status summary produced by the workflow (0-300 chars)"
+        },
+        "steps": {
+          "type": "array",
+          "description": "Ordered list of 1 to 8 agent step execution records"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp()"
+        }
+      },
+      "required": [
+        "userId",
+        "triggerType",
+        "triggerTitle",
+        "relatedReportId",
+        "relatedMatchId",
+        "overallStatus",
+        "currentStage",
+        "recoveryStatusSummary",
+        "steps",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only user profile documents with strict PII isolation."
+    },
+    "/lostItems/{itemId}": {
+      "schema": { "$ref": "#/entities/ItemReport" },
+      "description": "Submitted lost item reports scoped to authenticated owners."
+    },
+    "/foundItems/{itemId}": {
+      "schema": { "$ref": "#/entities/ItemReport" },
+      "description": "Submitted found item reports scoped to authenticated owners."
+    },
+    "/matches/{matchId}": {
+      "schema": { "$ref": "#/entities/AiMatch" },
+      "description": "AI-ranked potential matches and explanations scoped to authenticated owners."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/AppNotification" },
+      "description": "Potential match, verification, and recovery notifications scoped to authenticated owners."
+    },
+    "/verification/{verificationId}": {
+      "schema": { "$ref": "#/entities/VerificationRecord" },
+      "description": "Ownership verification questions, sealed reference keys, answers, and verification status scoped to authenticated owners."
+    },
+    "/workflows/{workflowId}": {
+      "schema": { "$ref": "#/entities/AgentWorkflowRun" },
+      "description": "Persisted multi-agent coordinator workflow runs scoped to authenticated owners."
+    }
+  }
+}

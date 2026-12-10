@@ -1,0 +1,6 @@
+{
+  "name": "FindMate AI",
+  "description": "An AI-powered lost and found platform that matches lost belongings, explains match scores, generates ownership verification questions, and tracks recovery updates.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
